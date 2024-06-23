@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zxx" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>SmartMed_Connect</title>
+
+    <link rel="shortcut icon" type="image/x-icon" href="assets/images/cropped-favicon-32x32.png"/>
+
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet" type="text/css"/>
+
+    <link href="assets/css/style.css" rel="stylesheet" type="text/css"/>
+
+    <link href="assets/css/plugin.css" rel="stylesheet" type="text/css"/>
+
+    <link href="assets/css/dashboard.css" rel="stylesheet" type="text/css"/>
+
+    <link href="assets/fonts/flaticon.css" rel="stylesheet" type="text/css"/>
+
+    <link href="assets/css/icons.css" rel="stylesheet" type="text/css"/>
+
+    <link rel="stylesheet" href="assets/fonts/line-icons.css" type="text/css"/>
+    <link rel="stylesheet" href="common/font-awesome/css/font-awesome.min.css">
+
+    <style>
+        .sidebar {
+            position: fixed;
+            top: 0;
+            bottom: 0px;
+            left: 0;
+            width: 300px;
+            background-color: #f8f9fa;
+            padding: 15px;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+            overflow-y: clip;
+            z-index: 0;
+        }
+        .content-offset {
+            margin-left: 220px;
+        }
+        .sidebar-content {
+            padding-top: 120px;
+            padding-bottom: 100px;
+            padding-left: 50px;
+        }
+        .sidebar-content h3 {
+            margin-bottom: 20px;
+            text-align: right; /* 使<h3>标签内容靠右对齐 */
+        }
+        .sidebar-content ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar-content ul li {
+            margin-bottom: 10px;
+            width: 100%;
+            text-align: right; /* 使<li>内容靠右对齐 */
+        }
+
+        .sidebar-content ul li a {
+            display: block;
+            text-decoration: none;
+            color: #000305;
+            width: 100%; /* 确保链接占据父元素的全宽 */
+        }
+
+        .sidebar-content ul li a:hover {
+            text-decoration: underline;
+        }
+
+        .dashboard-content {
+            position: relative; /* 设置相对定位，以便后续绝对定位背景图 */
+            padding: 20px; /* 适当添加内边距，使内容不贴边 */
+        }
+
+        .dashboard-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%; /* 高度填满整个.dashboard-content */
+            background-image: url('../static/assets/images/doctor_bg/doctor_bg1.jpg'); /* 背景图的路径 */
+            background-size: cover; /* 确保背景图覆盖整个区域 */
+            background-repeat: no-repeat; /* 防止背景图重复 */
+            background-position: center; /* 背景图居中 */
+            opacity: 0.7; /* 设置背景图透明度 */
+            z-index: -1;
+        }
+    </style>
+</head>
+<body>
+
+<div id="preloader">
+    <div id="status"></div>
+</div>
+
+<div th:replace="common/common-bar::#header"></div>
+
+<div class="container">
+    <div class="dashboard-main">
+        <div class="row">
+            <div class="col-lg-2 col-md-2 col-sm-12 col-xs-12">
+                <!-- 侧边栏 -->
+                <div class="sidebar">
+                    <div class="sidebar-content">
+                        <h3>基于病历的智慧问诊</h3>
+                        <ul>
+                            <li><a href="/doctor">聊天界面</a></li>
+                            <li><a href="/patient_history">用户病例</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-10 col-md-10 col-sm-12 col-xs-12 content-offset">
+                <div class="dashboard-content">
+                    <div class="dashboard-bg"></div>
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12">
+                            <div class="message">
+                                <div class="message-header inbox-item">
+                                    <div class="inbox-image">
+                                        <img src="assets/images/team/doctor.png" alt="image">
+                                    </div>
+                                    <div class="inbox-content">
+                                        <p>智能在线医生</p>
+                                        <span>你的专属医生，随时为您服务</span>
+                                    </div>
+                                </div>
+                                <div class="message-content">
+                                    <!-- 这里是新的表格部分 -->
+                                    <div class="col-lg-12 col-md-12 col-xs-12">
+                                        <div class="dashboard-content">
+                                            <div class="row mb-4">
+                                                <div class="col-lg-12 col-md-12 col-xs-12">
+                                                    <div class="dashboard-list-box with-icons">
+                                                        <div class="dashboard-title">
+                                                            <h4 class="mb-0">病历信息</h4>
+                                                            <p class="mb-0">
+                                                                共收集 [[${patientHistoryList != null ? patientHistoryList.size() : 0}]] 条病历信息。
+                                                                [[${session.loginUser.id}]]
+                                                            </p>
+                                                        </div>
+                                                        <div class="table-responsive table-desi">
+                                                            <table class="basic-table table table-hover">
+                                                                <thead>
+                                                                <tr>
+                                                                    <th>首次问诊</th>
+                                                                    <th>年龄</th>
+                                                                    <th>症状</th>
+                                                                    <th>发作详情</th>
+                                                                    <th>诊断结果</th>
+                                                                </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                <tr th:each="history : ${patientHistoryList}">
+                                                                    <td th:text="${history.firstQuery}"></td>
+                                                                    <td th:text="${history.userAge}"></td>
+                                                                    <td th:text="${history.symptoms}"></td>
+                                                                    <td th:text="${history.episodeDetails}"></td>
+                                                                    <td th:text="${history.diagnosticResult}"></td>
+                                                                </tr>
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- 结束 -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--
+<div th:replace="common/common-bar::#footer" class="footer"></div>
+-->
+
+<div th:replace="common/common-bar::#search"></div>
+
+<div th:replace="common/common-bar::#back-to-top"></div>
+
+<script src="assets/js/jquery-3.5.1.min.js"></script>
+<script src="assets/js/bootstrap.min.js"></script>
+<script src="assets/js/plugin.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/custom-nav.js"></script>
+<script src="assets/js/jpanelmenu.min.js"></script>
+<script src="assets/js/dashboard-custom.js"></script>
+<script src="common/utils/reg.js"></script>
+<script src="common/layer/layer.js"></script>
+<!-- <script src="common/custom.js"></script> -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // 获取当前用户的ID
+        var userId = getCurrentUserId();
+
+        // 发送Ajax请求获取病历信息
+        fetch(`/patient-history?userId=${userId}`)
+            .then(response => response.json())
+            .then(data => {
+                // 更新病历信息数量
+                document.getElementById('patientHistoryCount').innerText = data.length;
+
+                // 构建表格内容
+                const tableBody = document.getElementById('patientHistoryTableBody');
+                tableBody.innerHTML = ''; // 清空表格内容
+                data.forEach(patientHistory => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${patientHistory.id}</td>
+                        <td>${patientHistory.firstQuery}</td>
+                        <td>${patientHistory.userAge}</td>
+                        <td>${patientHistory.symptoms}</td>
+                        <td>${patientHistory.episodeDetails}</td>
+                        <td>${patientHistory.diagnosticResult}</td>
+                    `;
+                    tableBody.appendChild(row);
+                });
+            })
+            .catch(error => console.error('Error:', error));
+    });
+
+    function getCurrentUserId() {
+        // 假设你有一个函数可以获取当前用户的ID
+        // 从session获取
+        return [[${session.loginUser.id}]];
+    }
+</script>
+</body>
+</html>
+
