@@ -15,7 +15,7 @@
 环境采用 JDK 8、Maven、Spring Boot 2.6.7 和 MySQL。仓库的 SQL 导出自 MySQL 5.7.44。[构建配置](SmartMed_Connect/pom.xml)
 
 1. 创建一个名为 `smart-medicine` 的空数据库，字符集选用 `utf8mb4`，将 `sql_script/smart-medicine.sql` 导入该库。脚本会重建同名数据表，请使用独立的演示库。
-2. 为本机设置 `spring.datasource.url`、`spring.datasource.username` 和 `spring.datasource.password`。如需体验 Ming 对话，将 `ming.url` 指向提供 `/v1/chat/completions` 的推理服务。默认模型服务地址为 `http://127.0.0.1:6006/v1/chat/completions`。[应用配置](SmartMed_Connect/src/main/resources/application.yml)
+2. 在本机设置 `DB_USERNAME` 和 `DB_PASSWORD` 环境变量，并按实际情况调整 `spring.datasource.url`。如需使用 Ming 对话，将 `ming.url` 指向提供 `/v1/chat/completions` 的推理服务。默认模型服务地址为 `http://127.0.0.1:6006/v1/chat/completions`。[应用配置](SmartMed_Connect/src/main/resources/application.yml)
 3. 在仓库根目录执行以下命令。
 
 ```shell
@@ -24,3 +24,15 @@ mvn spring-boot:run
 ```
 
 打开 `http://localhost:8081/index.html` 可浏览疾病和药品资料。体验 Ming 对话时，先登录演示账号并填写虚构病史，再进入对话页。项目用于教学演示，模型输出仅供展示。
+
+### 外部服务配置
+
+按需在运行环境中设置以下变量。使用新分配的凭据，并将其保存在本机环境或密钥管理服务中。
+
+| 环境变量 | 用途 |
+| --- | --- |
+| `DASHSCOPE_API_KEY` | DashScope 模型调用 |
+| `ALIYUN_OSS_ACCESS_KEY_ID` | 阿里云 OSS 访问 ID |
+| `ALIYUN_OSS_ACCESS_KEY_SECRET` | 阿里云 OSS 访问密钥 |
+| `SMTP_USERNAME` | 发件邮箱账号 |
+| `SMTP_PASSWORD` | 邮件服务认证凭据 |
